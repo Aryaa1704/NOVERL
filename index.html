@@ -1,24 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVRL | Innovation Redefined</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="No Verl is an independent technology company building useful digital products. Meet Synkrocast and CultPulse.">
+  <meta property="og:title" content="No Verl — A company built to build">
+  <meta property="og:description" content="Independent by nature. Building products for a more connected, capable everyday.">
+  <title>No Verl — A company built to build</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2eb;
+      --ink: #161916;
+      --muted: #72766e;
+      --line: rgba(22,25,22,.15);
+      --green: #c8f169;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1320px, calc(100% - 96px)); margin: 0 auto; }
+    .topbar { height: 94px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .wordmark { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; letter-spacing: -.055em; font-weight: 800; }
+    .mark { width: 27px; height: 27px; display: grid; place-items: center; background: var(--ink); color: var(--green); border-radius: 50%; font-size: 14px; letter-spacing: -.08em; }
+    .nav { display: flex; align-items: center; gap: 38px; font-size: 12px; font-weight: 600; }
+    .nav a { transition: opacity .2s ease; }
+    .nav a:hover { opacity: .55; }
+    .nav .contact { border: 1px solid var(--ink); padding: 12px 17px; border-radius: 99px; }
+    .hero { min-height: 680px; padding: 102px 0 86px; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; line-height: 1.4; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #86a943; }
+    h1 { position: relative; z-index: 1; margin: 47px 0 39px; max-width: 1000px; font-size: clamp(68px, 10vw, 144px); line-height: .86; letter-spacing: -.095em; font-weight: 600; }
+    h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.09em; }
+    .hero-foot { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+    .hero-foot p { max-width: 430px; margin: 0; color: #51564e; font-size: 16px; line-height: 1.7; }
+    .scroll-cue { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 11px; }
+    .scroll-cue span { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; font-size: 17px; }
+    .hero-orbit { position: absolute; width: 440px; height: 440px; right: 0; top: 105px; opacity: .7; pointer-events: none; }
+    .orbit { position: absolute; inset: 0; border: 1px solid rgba(22,25,22,.1); border-radius: 50%; transform: rotate(-25deg) scaleY(.52); }
+    .orbit:nth-child(2) { transform: rotate(35deg) scaleY(.52); }
+    .orbit:nth-child(3) { transform: rotate(90deg) scaleY(.52); }
+    .orbit-core { position: absolute; width: 96px; height: 96px; left: 172px; top: 172px; display: grid; place-items: center; background: var(--green); border-radius: 50%; font-size: 26px; font-weight: 700; letter-spacing: -.1em; box-shadow: 0 0 0 16px rgba(200,241,105,.14), 0 0 0 38px rgba(200,241,105,.07); }
+    .orbit-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+    .orbit-dot.one { left: 54px; top: 183px; }
+    .orbit-dot.two { right: 64px; top: 136px; background: #8d967b; }
+    .orbit-dot.three { right: 116px; bottom: 46px; width: 6px; height: 6px; background: #8d967b; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 0 0 24px; border-bottom: 1px solid var(--line); }
+    .section-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 11px 0 0; font-size: clamp(36px, 5vw, 63px); line-height: 1; letter-spacing: -.075em; font-weight: 600; }
+    .section-head p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .brands { padding: 76px 0 125px; }
+    .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 27px; }
+    .brand-card { min-height: 432px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; border-radius: 5px; }
+    .synkro { background: #17201c; color: #f5f4ee; }
+    .cult { background: #dce6ce; color: #18221b; }
+    .card-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; position: relative; z-index: 1; }
+    .brand-number { font-size: 10px; font-weight: 700; letter-spacing: .1em; opacity: .58; }
+    .brand-type { font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; opacity: .6; }
+    .brand-logo { position: relative; z-index: 1; margin: auto 0 16px; font-size: clamp(36px, 5vw, 62px); line-height: .95; letter-spacing: -.075em; font-weight: 650; }
+    .brand-logo span { color: #bded66; }
+    .cult .brand-logo span { color: #587c35; }
+    .brand-desc { position: relative; z-index: 1; max-width: 390px; margin: 0 0 27px; font-size: 14px; line-height: 1.7; opacity: .78; }
+    .card-link { position: relative; z-index: 1; width: fit-content; padding-bottom: 6px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid currentColor; font-size: 11px; font-weight: 700; }
+    .card-link span { font-size: 16px; transition: transform .2s; }
+    .card-link:hover span { transform: translate(3px,-3px); }
+    .signal { position: absolute; right: -20px; bottom: -22px; width: 220px; height: 220px; border: 1px solid rgba(189,237,102,.17); border-radius: 50%; }
+    .signal:before,.signal:after { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(189,237,102,.15); border-radius: 50%; }
+    .signal:after { inset: 48px; background: rgba(189,237,102,.07); }
+    .pulse { position: absolute; right: 34px; top: 92px; width: 150px; height: 150px; border: 1px solid rgba(62,88,41,.2); border-radius: 50%; }
+    .pulse:before,.pulse:after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(62,88,41,.18); inset: 18px; }
+    .pulse:after { inset: 38px; background: rgba(102,139,70,.13); }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; padding: 72px 0 102px; border-top: 1px solid var(--line); }
+    .about h2 { max-width: 360px; font-size: clamp(39px, 5vw, 62px); }
+    .about-copy { max-width: 610px; padding-top: 23px; }
+    .about-copy p { margin: 0 0 17px; color: #535850; font-size: 17px; line-height: 1.8; }
+    .about-copy p:first-child { color: var(--ink); font-size: 21px; line-height: 1.55; }
+    .footer { min-height: 94px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer .wordmark { color: var(--ink); font-size: 13px; }
+    .footer-right { display: flex; gap: 25px; }
+    .footer a:hover { color: var(--ink); }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 40px, 600px); }
+      .topbar { height: 72px; }
+      .nav { gap: 17px; font-size: 11px; }
+      .nav .contact { padding: 10px 13px; }
+      .hero { min-height: 610px; padding: 80px 0 58px; }
+      .hero-orbit { width: 290px; height: 290px; top: 138px; right: -84px; opacity: .48; }
+      .orbit-core { width: 66px; height: 66px; left: 112px; top: 112px; font-size: 20px; box-shadow: 0 0 0 12px rgba(200,241,105,.12), 0 0 0 26px rgba(200,241,105,.06); }
+      h1 { margin: 70px 0 34px; font-size: clamp(60px, 14vw, 95px); }
+      .hero-foot { align-items: start; flex-direction: column; }
+      .hero-foot p { max-width: 350px; font-size: 14px; }
+      .brands { padding: 62px 0 82px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .brand-grid { grid-template-columns: 1fr; gap: 12px; }
+      .brand-card { min-height: 360px; padding: 25px; }
+      .about { grid-template-columns: 1fr; gap: 14px; padding: 60px 0 76px; }
+      .about-copy { padding-top: 6px; }
+      .about-copy p:first-child { font-size: 19px; }
+      .about-copy p { font-size: 15px; }
+      .footer { padding: 20px 0; min-height: 80px; align-items: start; flex-wrap: wrap; }
+      .footer-right { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; } }
+  </style>
 </head>
-<body class="bg-slate-900 text-white font-sans">
-    <nav class="flex justify-between items-center py-6 px-10 max-w-7xl mx-auto">
-        <div class="text-2xl font-bold tracking-wider">NOVRL</div>
-        <div class="space-x-8 text-sm">
-            <a href="#about" class="hover:text-blue-400">About</a>
-            <a href="#services" class="hover:text-blue-400">Services</a>
-            <a href="#contact" class="bg-blue-600 px-5 py-2 rounded-full hover:bg-blue-500">Contact</a>
-        </div>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="No Verl home"><span class="mark">nv</span> NO VERL</a>
+      <div class="nav">
+        <a href="#brands">Our brands</a>
+        <a href="#about">About</a>
+        <a class="contact" href="mailto:hello@noverl.com">Get in touch ↗</a>
+      </div>
     </nav>
-    <header class="h-[80vh] flex flex-col justify-center items-center text-center px-4">
-        <h1 class="text-6xl font-extrabold mb-4">Welcome to <span class="text-blue-500">NOVRL</span></h1>
-        <p class="text-xl text-slate-400 max-w-2xl mb-8">Building the future of digital experiences with cutting-edge technology and modern design.</p>
-        <a href="#contact" class="bg-white text-slate-900 font-bold px-8 py-4 rounded-lg hover:bg-slate-200">Get Started</a>
-    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="eyebrow">Independent technology company</div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit"></div><div class="orbit"></div>
+          <div class="orbit-core">nv</div>
+          <i class="orbit-dot one"></i><i class="orbit-dot two"></i><i class="orbit-dot three"></i>
+        </div>
+        <h1 id="hero-title">A company<br>built to <em>build.</em></h1>
+        <div class="hero-foot">
+          <p>No Verl is the home for ambitious digital products—made to solve real problems and make everyday life work a little better.</p>
+          <a class="scroll-cue" href="#brands"><span>↓</span> Discover our brands</a>
+        </div>
+      </section>
+
+      <section class="brands" id="brands" aria-labelledby="brands-title">
+        <div class="section-head">
+          <div><div class="section-label">The No Verl portfolio</div><h2 id="brands-title">Ideas in motion.</h2></div>
+          <p>Different challenges. Different products. One independent company behind them.</p>
+        </div>
+        <div class="brand-grid">
+          <article class="brand-card synkro">
+            <div class="card-top"><span class="brand-number">01 / NO VERL BRAND</span><span class="brand-type">Creator infrastructure</span></div>
+            <div class="signal" aria-hidden="true"></div>
+            <div class="brand-logo">synkro<span>cast</span></div>
+            <p class="brand-desc">An open-source engine for publishing, scheduling, and understanding social content across platforms.</p>
+            <a class="card-link" href="https://synkrocast.dev" target="_blank" rel="noopener noreferrer">Explore Synkrocast <span>↗</span></a>
+          </article>
+          <article class="brand-card cult">
+            <div class="card-top"><span class="brand-number">02 / NO VERL BRAND</span><span class="brand-type">Everyday wellbeing</span></div>
+            <div class="pulse" aria-hidden="true"></div>
+            <div class="brand-logo">cult<span>pulse</span></div>
+            <p class="brand-desc">An AI-powered fitness, nutrition, and wellness companion built around your goals and daily progress.</p>
+            <a class="card-link" href="https://cultpulse.vercel.app" target="_blank" rel="noopener noreferrer">Explore CultPulse <span>↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div><div class="section-label">About No Verl</div><h2 id="about-title">Small team.<br>Long view.</h2></div>
+        <div class="about-copy">
+          <p>We build products with a clear point of view: technology should feel useful, open, and made for people.</p>
+          <p>No Verl brings independent products together under one roof. Each brand has its own purpose and community, with the freedom to grow in its own direction.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#"><span class="mark">nv</span> NO VERL</a>
+      <span>Independent by nature. Building for what’s next.</span>
+      <div class="footer-right"><a href="https://synkrocast.dev" target="_blank" rel="noopener noreferrer">Synkrocast ↗</a><a href="https://cultpulse.vercel.app" target="_blank" rel="noopener noreferrer">CultPulse ↗</a><span>© No Verl 2026</span></div>
+    </footer>
+  </div>
 </body>
 </html>
