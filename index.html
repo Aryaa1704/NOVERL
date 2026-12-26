@@ -1,24 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVRL | Innovation Redefined</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noverl — Parent company of Synkrocast and CultPulse</title>
+<meta name="description" content="Noverl builds and operates Synkrocast for social publishing and CultPulse for fitness and nutrition. Explore our brands and contact our founder.">
+<meta name="theme-color" content="#10100f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23ffac51'/%3E%3Cpath d='M6 32V8h7l14 14V8h7v24h-7L13 18v14Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ffb365;--fg:#f7f5f0;--line:#ffffff29;--dim:#b9b8b4;color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#10100f;color:var(--fg);font:16px Arial,Helvetica,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:.28s}
+button{background:none;border:none;cursor:pointer;font:inherit;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.wrap{width:min(88%,1460px);margin:auto}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+nav,footer,.row,.herofoot,.links,.logo,.btn,.actions{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{height:88px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{gap:10px;font-size:29px;font-weight:700;letter-spacing:-1.8px}
+.logo svg{width:36px;height:36px;fill:var(--gold);stroke:none}
+.links{gap:40px;font-size:14px}
+.links a:hover,footer a:hover,.mail:hover{color:var(--gold)}
+.btn,.round{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;border:1px solid #ffffff50;font-size:14px;font-weight:600}
+.btn{padding:0 21px;height:48px}
+.round{width:46px;height:46px;flex:none}
+.btn:hover,.round:hover,.card:hover .round{background:var(--fg);color:#111}
+.btn:hover svg,.card:hover .round svg,.mail:hover svg{transform:translate(3px,-3px)}
+.gold{background:var(--gold);color:#16100a;border:0;height:56px;padding:0 25px;gap:28px}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.stage{min-height:clamp(580px,74svh,880px);display:flex;align-items:center;position:relative}
+canvas{position:absolute;right:-7%;width:62%;height:100%;top:0;z-index:-1;background:radial-gradient(ellipse,#e86b1412,transparent 67%)}
+.label{font:12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--gold);display:flex;align-items:center;gap:12px}
+.label:before{content:'';width:30px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.mail{font-weight:500;letter-spacing:-.075em;line-height:1}
+h1{font-size:clamp(60px,7.45vw,124px);margin:30px 0;line-height:.98}
+h1 span{display:block;animation:enter .85s both}
+h1 span+span{color:var(--gold);animation-delay:.14s}
+p{color:var(--dim);line-height:1.6;font-size:clamp(17px,1.35vw,22px);letter-spacing:-.02em}
+.intro{padding:60px 0}
+.intro p{max-width: min(44vw,500px);margin-bottom:32px}
+.herofoot{padding:16px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.herofoot a,.herofoot button,.visit{display:flex;align-items:center;gap:10px}
+.herofoot a:hover,.herofoot button:hover{color:white}
+section.wrap{padding:clamp(75px,9vw,150px) 0}
+h2{font-size:clamp(46px,6vw,98px);margin:24px 0 48px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#191918;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ffffff12}
+.art{width:100%;height:auto;aspect-ratio:1.9;stroke:none;background:radial-gradient(ellipse at bottom,#49327f,#211938);transition:.6s}
+.card:last-child .art{background:radial-gradient(ellipse at top,#385d43,#14281f)}
+.card:hover .art{filter:brightness(1.22)}
+.copy{padding:clamp(24px,3vw,50px);display:flex;flex-direction:column;flex:1}
+h3{font-size:clamp(34px,3.8vw,65px)}
+.copy p{margin:24px 0 36px;font-size:18px}
+.visit{margin-top:auto;color:#d0baff;font-weight:600}
+.card:last-child .visit{color:#aff9a2}
+#company{display:grid;grid-template-columns:1fr 2fr;border-block:1px solid var(--line);align-items:start}
+#company h2{font-size:clamp(34px,4.2vw,70px);margin:0 0 28px;line-height:1.08;letter-spacing:-.055em}
+#company p{max-width:650px}
+#contact{position:relative}
+.mail{display:inline-flex;align-items:center;gap:2vw;font-size:clamp(24px,6.7vw,112px);margin:24px 0}
+.mail svg{width:.85em;height:.85em;color:var(--gold)}
+.actions{justify-content:start;flex-wrap:wrap;margin-top:24px}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+@keyframes enter{from{opacity:0;transform:translateY(32px)}}
+@keyframes wave{to{transform:scaleY(.23)}}
+@keyframes trace{to{stroke-dashoffset:-900}}
+.bar{transform-origin:0 140px;animation:wave 1.65s ease-in-out infinite alternate}
+.trace{stroke-dasharray:140 760;animation:trace 3s linear infinite}
+.paused *{animation-play-state:paused!important}
+@media(max-width:800px){
+.links{gap:15px}.stage{flex-direction:column;align-items:start;min-height:auto}
+.intro{padding:60px 0 0}.intro p{max-width:475px}
+canvas{position:relative;width:112%;right:6%;height:min(90vw,470px)}
+h1{font-size:12.2vw;margin:22px 0}.grid,#company{grid-template-columns:1fr;gap:30px}
+nav{height:76px}.logo{font-size:24px;gap:6px}.logo svg{width:29px}
+.mail{font-size:8.3vw}.herofoot{font-size:12px}}
+@media(max-width:560px){.links{display:none}nav .btn{height:40px;padding:0 14px;gap:8px}.label{font-size:10px}.herofoot{gap:5px}footer{font-size:12px}.copy p{font-size:16px}.actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body class="bg-slate-900 text-white font-sans">
-    <nav class="flex justify-between items-center py-6 px-10 max-w-7xl mx-auto">
-        <div class="text-2xl font-bold tracking-wider">NOVRL</div>
-        <div class="space-x-8 text-sm">
-            <a href="#about" class="hover:text-blue-400">About</a>
-            <a href="#services" class="hover:text-blue-400">Services</a>
-            <a href="#contact" class="bg-blue-600 px-5 py-2 rounded-full hover:bg-blue-500">Contact</a>
-        </div>
-    </nav>
-    <header class="h-[80vh] flex flex-col justify-center items-center text-center px-4">
-        <h1 class="text-6xl font-extrabold mb-4">Welcome to <span class="text-blue-500">NOVRL</span></h1>
-        <p class="text-xl text-slate-400 max-w-2xl mb-8">Building the future of digital experiences with cutting-edge technology and modern design.</p>
-        <a href="#contact" class="bg-white text-slate-900 font-bold px-8 py-4 rounded-lg hover:bg-slate-200">Get Started</a>
-    </header>
+<body id="top">
+<nav class="wrap" aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 32V4h7l19 19V4h8v28h-7L9 13v19ZM13 4h10v10ZM13 22l10 10H13Z"/></svg>Noverl</a><div class="links"><a href="#brands">Our brands</a><a href="#company">Company</a></div><a class="btn" href="#contact">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+<main>
+<div class="hero"><div class="wrap">
+<div class="stage">
+<div class="intro">
+<div class="label">Independent technology company</div>
+<h1><span>One company.</span><span>Two brands.</span></h1>
+<p>Noverl is the parent company of Synkrocast and CultPulse. We build software for social publishing, fitness and nutrition.</p>
+<a class="btn gold" href="#brands">Explore our brands <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div>
+<canvas aria-hidden="true"></canvas>
+</div>
+<div class="herofoot"><a href="#company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg> About Noverl</a>
+<button id="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 9v6m4-6v6"/></svg><span>Pause motion</span></button></div>
+</div></div>
+<section class="wrap" id="brands">
+<div class="label">Our brands</div><h2>Built by Noverl.</h2>
+<div class="grid">
+<a class="card" href="https://synkrocast.dev" target="_blank" rel="noopener">
+<svg class="art" viewBox="0 0 540 280" aria-hidden="true">
+<defs><linearGradient id="violet"><stop stop-color="#9770ff"/><stop offset=".5" stop-color="#eee4ff"/><stop offset="1" stop-color="#a279ff"/></linearGradient></defs>
+<rect class="bar" x="33" y="134" width="6" height="12" rx="3" fill="url(#violet)" style="animation-delay:-0.00s"/>
+<rect class="bar" x="42" y="133.5" width="6" height="13" rx="3" fill="url(#violet)" style="animation-delay:-0.10s"/>
+<rect class="bar" x="51" y="132.5" width="6" height="15" rx="3" fill="url(#violet)" style="animation-delay:-0.20s"/>
+<rect class="bar" x="60" y="131" width="6" height="18" rx="3" fill="url(#violet)" style="animation-delay:-0.31s"/>
+<rect class="bar" x="69" y="129" width="6" height="22" rx="3" fill="url(#violet)" style="animation-delay:-0.41s"/>
+<rect class="bar" x="78" y="126" width="6" height="28" rx="3" fill="url(#violet)" style="animation-delay:-0.51s"/>
+<rect class="bar" x="87" y="121" width="6" height="38" rx="3" fill="url(#violet)" style="animation-delay:-0.61s"/>
+<rect class="bar" x="96" y="115" width="6" height="50" rx="3" fill="url(#violet)" style="animation-delay:-0.71s"/>
+<rect class="bar" x="105" y="107.5" width="6" height="65" rx="3" fill="url(#violet)" style="animation-delay:-0.82s"/>
+<rect class="bar" x="114" y="100" width="6" height="80" rx="3" fill="url(#violet)" style="animation-delay:-0.92s"/>
+<rect class="bar" x="123" y="93.5" width="6" height="93" rx="3" fill="url(#violet)" style="animation-delay:-1.02s"/>
+<rect class="bar" x="132" y="89" width="6" height="102" rx="3" fill="url(#violet)" style="animation-delay:-1.12s"/>
+<rect class="bar" x="141" y="87" width="6" height="106" rx="3" fill="url(#violet)" style="animation-delay:-1.22s"/>
+<rect class="bar" x="150" y="88" width="6" height="104" rx="3" fill="url(#violet)" style="animation-delay:-1.33s"/>
+<rect class="bar" x="159" y="91.5" width="6" height="97" rx="3" fill="url(#violet)" style="animation-delay:-1.43s"/>
+<rect class="bar" x="168" y="96" width="6" height="88" rx="3" fill="url(#violet)" style="animation-delay:-1.53s"/>
+<rect class="bar" x="177" y="100.5" width="6" height="79" rx="3" fill="url(#violet)" style="animation-delay:-1.63s"/>
+<rect class="bar" x="186" y="103" width="6" height="74" rx="3" fill="url(#violet)" style="animation-delay:-1.73s"/>
+<rect class="bar" x="195" y="102" width="6" height="76" rx="3" fill="url(#violet)" style="animation-delay:-1.84s"/>
+<rect class="bar" x="204" y="97" width="6" height="86" rx="3" fill="url(#violet)" style="animation-delay:-1.94s"/>
+<rect class="bar" x="213" y="88.5" width="6" height="103" rx="3" fill="url(#violet)" style="animation-delay:-2.04s"/>
+<rect class="bar" x="222" y="76.5" width="6" height="127" rx="3" fill="url(#violet)" style="animation-delay:-2.14s"/>
+<rect class="bar" x="231" y="64" width="6" height="152" rx="3" fill="url(#violet)" style="animation-delay:-2.24s"/>
+<rect class="bar" x="240" y="52" width="6" height="176" rx="3" fill="url(#violet)" style="animation-delay:-2.35s"/>
+<rect class="bar" x="249" y="43.5" width="6" height="193" rx="3" fill="url(#violet)" style="animation-delay:-2.45s"/>
+<rect class="bar" x="258" y="39.5" width="6" height="201" rx="3" fill="url(#violet)" style="animation-delay:-2.55s"/>
+<rect class="bar" x="267" y="41" width="6" height="198" rx="3" fill="url(#violet)" style="animation-delay:-2.65s"/>
+<rect class="bar" x="276" y="47.5" width="6" height="185" rx="3" fill="url(#violet)" style="animation-delay:-2.75s"/>
+<rect class="bar" x="285" y="58" width="6" height="164" rx="3" fill="url(#violet)" style="animation-delay:-2.86s"/>
+<rect class="bar" x="294" y="70.5" width="6" height="139" rx="3" fill="url(#violet)" style="animation-delay:-2.96s"/>
+<rect class="bar" x="303" y="82.5" width="6" height="115" rx="3" fill="url(#violet)" style="animation-delay:-3.06s"/>
+<rect class="bar" x="312" y="92.5" width="6" height="95" rx="3" fill="url(#violet)" style="animation-delay:-3.16s"/>
+<rect class="bar" x="321" y="98.5" width="6" height="83" rx="3" fill="url(#violet)" style="animation-delay:-3.26s"/>
+<rect class="bar" x="330" y="100.5" width="6" height="79" rx="3" fill="url(#violet)" style="animation-delay:-3.37s"/>
+<rect class="bar" x="339" y="98.5" width="6" height="83" rx="3" fill="url(#violet)" style="animation-delay:-3.47s"/>
+<rect class="bar" x="348" y="93.5" width="6" height="93" rx="3" fill="url(#violet)" style="animation-delay:-3.57s"/>
+<rect class="bar" x="357" y="87.5" width="6" height="105" rx="3" fill="url(#violet)" style="animation-delay:-3.67s"/>
+<rect class="bar" x="366" y="82.5" width="6" height="115" rx="3" fill="url(#violet)" style="animation-delay:-3.77s"/>
+<rect class="bar" x="375" y="79.5" width="6" height="121" rx="3" fill="url(#violet)" style="animation-delay:-3.88s"/>
+<rect class="bar" x="384" y="79.5" width="6" height="121" rx="3" fill="url(#violet)" style="animation-delay:-3.98s"/>
+<rect class="bar" x="393" y="82.5" width="6" height="115" rx="3" fill="url(#violet)" style="animation-delay:-4.08s"/>
+<rect class="bar" x="402" y="89" width="6" height="102" rx="3" fill="url(#violet)" style="animation-delay:-4.18s"/>
+<rect class="bar" x="411" y="97" width="6" height="86" rx="3" fill="url(#violet)" style="animation-delay:-4.28s"/>
+<rect class="bar" x="420" y="105.5" width="6" height="69" rx="3" fill="url(#violet)" style="animation-delay:-4.39s"/>
+<rect class="bar" x="429" y="113.5" width="6" height="53" rx="3" fill="url(#violet)" style="animation-delay:-4.49s"/>
+<rect class="bar" x="438" y="120" width="6" height="40" rx="3" fill="url(#violet)" style="animation-delay:-4.59s"/>
+<rect class="bar" x="447" y="124.5" width="6" height="31" rx="3" fill="url(#violet)" style="animation-delay:-4.69s"/>
+<rect class="bar" x="456" y="127.5" width="6" height="25" rx="3" fill="url(#violet)" style="animation-delay:-4.79s"/>
+<rect class="bar" x="465" y="129.5" width="6" height="21" rx="3" fill="url(#violet)" style="animation-delay:-4.90s"/>
+<rect class="bar" x="474" y="130.5" width="6" height="19" rx="3" fill="url(#violet)" style="animation-delay:-5.00s"/>
+<rect class="bar" x="483" y="132" width="6" height="16" rx="3" fill="url(#violet)" style="animation-delay:-5.10s"/>
+<rect class="bar" x="492" y="133" width="6" height="14" rx="3" fill="url(#violet)" style="animation-delay:-5.20s"/>
+<rect class="bar" x="501" y="NaN" width="6" height="NaN" rx="3" fill="url(#violet)" style="animation-delay:-5.30s"/>
+</svg>
+<div class="copy"><div class="row"><h3>Synkrocast</h3><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+<p>Creators and teams can schedule posts across social networks, reply to comments and track performance from one dashboard or API.</p><span class="visit">Visit Synkrocast <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div></a>
+<a class="card" href="https://cultpulse.vercel.app" target="_blank" rel="noopener">
+<svg class="art" viewBox="0 0 540 280" aria-hidden="true">
+<defs><path id="pulse" d="M-10 145H143Q157 145 163 132L183 98Q188 90 192 99L218 183Q222 193 226 180L264 43Q270 21 275 43L307 224Q310 244 317 224L348 114Q352 103 358 113L372 137Q377 145 389 145H550"/></defs>
+<g fill="none" stroke="#a3ff94"><use href="#pulse" stroke-width="60" opacity="0.035"/><use href="#pulse" stroke-width="38" opacity="0.06"/><use href="#pulse" stroke-width="20" opacity="0.1"/><use href="#pulse" stroke-width="9" opacity="0.28"/><use href="#pulse" stroke-width="4" opacity="1"/><use href="#pulse" class="trace" stroke="white" stroke-width="5"/></g></svg>
+<div class="copy"><div class="row"><h3>CultPulse</h3><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+<p>Take a photo of a meal for an AI nutrition estimate, log workouts and see how your daily habits add up against personal goals.</p><span class="visit">Visit CultPulse <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div></a>
+</div></section>
+<section class="wrap" id="company"><div class="label">About Noverl</div><div><h2>We build and run both brands.</h2><p>Our work starts with tasks people repeat every day. For a creator, that might mean posting the same video to several channels. For someone training for a race, it might mean keeping a food diary alongside a workout log. Each brand gives its audience one place to do that work.</p></div></section>
+<section class="wrap" id="contact"><div class="label">Contact our founder</div>
+<h2 style="margin:0"><a class="mail" href="mailto:founder@noverl.tech">founder@noverl.tech <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h2>
+<p>Write to us about partnerships, press enquiries or either of our brands.</p>
+<div class="actions"><a class="btn gold" href="mailto:founder@noverl.tech">Email founder <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="btn" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg><span aria-live="polite">Copy email</span></button></div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 32V4h7l19 19V4h8v28h-7L9 13v19ZM13 4h10v10ZM13 22l10 10H13Z"/></svg>Noverl</a><span>© 2026 Noverl</span><a class="round" aria-label="Back to top" href="#top" style="transform:rotate(180deg)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></footer>
+<script>
+const select = s => document.querySelector(s);
+select('#copy').onclick=async()=>{
+  const address='founder@noverl.tech', label=select('#copy span');
+  try {await navigator.clipboard.writeText(address);label.textContent='Email copied'}
+  catch {window.prompt('Copy email address',address)}
+  setTimeout(()=>label.textContent='Copy email',2200);
+};
+
+const canvas=select('canvas'),ctx=canvas.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches, visible=true, t=0, last=0, frame=0;
+let tilt=0,turn=0,x=0,y=0;
+const {sin,cos,PI}=Math;
+const tau=2*PI;
+function draw(){
+  const size=Math.min(canvas.width,canvas.height);
+  ctx.setTransform(1,0,0,1,canvas.width/2,canvas.height/2);
+  ctx.clearRect(-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
+  const a=.35+turn+.28*sin(t*.46),b=.26+tilt+.21*cos(t*.6),c=t*.14-.35;
+  function point(u){
+    const X=sin(u)+2*sin(2*u),Y=cos(u)-2*cos(2*u),Z=-sin(3*u);
+    const U=X*cos(a)+Z*sin(a),V=Z*cos(a)-X*sin(a);
+    const W=Y*cos(b)-V*sin(b);
+    return [U*cos(c)-W*sin(c),U*sin(c)+W*cos(c),Y*sin(b)+V*cos(b)];
+  }
+  // Cross sections perpendicular to the trefoil tangent, drawn from back to front.
+  const rings=[];
+  for(let i=0;i<400;i++){
+    const u=tau*(i/400+t*.012);
+    const [X,Y,Z]=point(u),[l,m,n]=point(u+.001);
+    const dx=l-X,dy=m-Y,dz=n-Z;
+    rings.push({X,Y,Z,u,angle:Math.atan2(dy,dx),ratio:Math.abs(dz)/Math.hypot(dx,dy,dz)});
+  }
+  rings.sort((a,b)=>a.Z-b.Z);
+  ctx.scale(size/8.25,size/8.25);
+  ctx.translate(0,-.08);
+  for(const {X,Y,Z,u,angle,ratio} of rings){
+    const r=.72+.105*sin(6*u-t*1.4),light=.5+.5*cos(3*u+t*.54);
+    ctx.save();
+    ctx.translate(X,Y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.ellipse(0,0,r*Math.max(.012,ratio),r,0,0,tau);
+    ctx.fillStyle='rgba(29,13,4,.14)';
+    ctx.fill();
+    const g=ctx.createLinearGradient(0,-r,0,r);
+    g.addColorStop(0,'#fff1c0');
+    g.addColorStop(.14,'#ffaf47');
+    g.addColorStop(.48,'#a24511');
+    g.addColorStop(.78,'#ff8624');
+    g.addColorStop(1,'#ffe2a2');
+    ctx.globalAlpha=Math.min(1,.58+Z*.13+light*.24);
+    ctx.strokeStyle=g;
+    ctx.lineWidth=.011;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function tick(now){
+  frame=0;
+  if(paused||!visible||document.hidden)return;
+  if(now-last>31){
+    t+=Math.min(60,now-last)/1000;
+    last=now;
+    tilt+=(y-tilt)*.08;
+    turn+=(x-turn)*.08;
+    draw();
+  }
+  frame=requestAnimationFrame(tick);
+}
+function resume(){if(!frame&&!paused&&visible)frame=requestAnimationFrame(tick)}
+function setMotion(stop){
+  paused=stop;
+  document.body.classList.toggle('paused',stop);
+  select('#motion span').textContent=stop?'Play motion':'Pause motion';
+  select('#motion path').setAttribute('d',stop?'M10 8l6 4-6 4Z':'M10 9v6m4-6v6');
+  document.getAnimations().filter(a=>!a.effect?.target?.closest('.intro')).forEach(a=>stop?a.pause():a.play());
+  resume();
+}
+select('#motion').onclick=()=>setMotion(!paused);
+reduce.onchange=e=>setMotion(e.matches);
+select('.stage').onpointermove=e=>{
+  x=(e.clientX/innerWidth-.5)*.85;
+  y=(e.clientY/innerHeight-.5)*.65;
+};
+select('.stage').onpointerleave=()=>{x=y=0};
+new ResizeObserver(()=>{
+  const d=Math.min(devicePixelRatio,1.75);
+  canvas.width=Math.round(canvas.clientWidth*d);
+  canvas.height=Math.round(canvas.clientHeight*d);
+  draw();
+}).observe(canvas);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(canvas);
+document.addEventListener('visibilitychange',resume);
+setMotion(paused);
+const reveal=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){
+    reveal.unobserve(e.target);
+    if(!paused)e.target.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:750,easing:'cubic-bezier(.2,.75,.3,1)'});
+  }
+});
+document.querySelectorAll('section h2,.card,#company p,#contact .actions').forEach(el=>reveal.observe(el));
+</script>
 </body>
 </html>
